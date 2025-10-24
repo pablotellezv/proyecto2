@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Motors - Autos Deportivos de Élite</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #c00a0a;
+            --secondary-color: #1a1a1a;
+            --accent-color: #d4af37;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark-color);
+            background-color: #f5f5f5;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+        }
+        
+        .navbar {
+            background-color: var(--secondary-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .navbar-brand {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-color) !important;
+        }
+        
+        .nav-link {
+            color: var(--light-color) !important;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 150px 0;
+            text-align: center;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: #a00808;
+            border-color: #a00808;
+            transform: translateY(-2px);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 30px;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .card-title {
+            color: var(--secondary-color);
+            font-weight: 700;
+        }
+        
+        .price-tag {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        
+        .carousel-item {
+            height: 500px;
+        }
+        
+        .carousel-item img {
+            object-fit: cover;
+            height: 100%;
+        }
+        
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 10px;
+            padding: 20px;
+            bottom: 50px;
+        }
+        
+        .gallery-item {
+            margin-bottom: 30px;
+            overflow: hidden;
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .gallery-item img {
+            transition: transform 0.5s;
+            width: 100%;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .contact-info {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+        }
+        
+        .contact-info i {
+            color: var(--accent-color);
+            margin-right: 10px;
+        }
+        
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 40px 0;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--accent-color);
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            text-decoration: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1000;
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .carousel-item {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Barra de navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-car"></i> LUXURY MOTORS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inicio">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#vehiculos">Vehículos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#galeria">Galería</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#video">Video</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#ubicacion">Ubicación</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacto">Contacto</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sección principal / Hero -->
+    <section id="inicio" class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">LOS AUTOS MÁS EXCLUSIVOS DEL MUNDO</h1>
+            <p class="hero-subtitle">Descubre nuestra colección de vehículos de alta gama: Porsche, GTR, Lamborghini y más</p>
+            <a href="#vehiculos" class="btn btn-primary btn-lg">Explorar Colección</a>
+        </div>
+    </section>
+
+    <!-- Mensaje de bienvenida -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title">BIENVENIDO A LUXURY MOTORS</h2>
+                    <p class="lead">En Luxury Motors nos especializamos en la venta de los autos deportivos más exclusivos y de alto rendimiento. Con más de 15 años de experiencia en el mercado, ofrecemos a nuestros clientes una selección cuidadosamente curada de los mejores vehículos de lujo, garantizando calidad, autenticidad y el más alto nivel de servicio.</p>
+                    <p>Nuestro equipo de expertos está dedicado a ayudarte a encontrar el auto de tus sueños, brindándote asesoramiento personalizado y un proceso de compra sin complicaciones.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carrusel de imágenes -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title">NUESTROS MODELOS DESTACADOS</h2>
+            <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="d-block w-100" alt="Porsche 911">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h3>Porsche 911 Turbo S</h3>
+                            <p>El epítome de la ingeniería alemana con 640 caballos de fuerza.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="d-block w-100" alt="Nissan GTR">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h3>Nissan GTR Nismo</h3>
+                            <p>Conocido como "Godzilla", este superdeportivo japonés redefine el rendimiento.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="d-block w-100" alt="Lamborghini Huracan">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h3>Lamborghini Huracán EVO</h3>
+                            <p>Un V10 naturalmente aspirado que produce 640 CV y un sonido inigualable.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tarjetas de productos -->
+    <section id="vehiculos" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">NUESTRA COLECCIÓN</h2>
+            <div class="row">
+                <!-- Card 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="card-img-top" alt="Porsche 911">
+                        <div class="card-body">
+                            <h5 class="card-title">Porsche 911 Turbo S</h5>
+                            <p class="card-text">El Porsche 911 Turbo S combina un diseño icónico con un rendimiento excepcional. Con su motor biturbo de 3.8 litros, acelera de 0 a 100 km/h en solo 2.7 segundos.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-tag">$205,000</span>
+                                <a href="#" class="btn btn-primary">Ver Detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="card-img-top" alt="Nissan GTR">
+                        <div class="card-body">
+                            <h5 class="card-title">Nissan GTR Nismo</h5>
+                            <p class="card-text">El Nissan GT-R Nismo es la versión más extrema del legendario Godzilla. Con 600 caballos de fuerza y aerodinámica mejorada, es una máquina de carreras para la calle.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-tag">$175,000</span>
+                                <a href="#" class="btn btn-primary">Ver Detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="card-img-top" alt="Lamborghini Huracan">
+                        <div class="card-body">
+                            <h5 class="card-title">Lamborghini Huracán EVO</h5>
+                            <p class="card-text">El Lamborghini Huracán EVO representa la evolución del V10 más exitoso de la historia de Lamborghini. Ofrece un rendimiento excepcional y una tecnología innovadora.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-tag">$261,000</span>
+                                <a href="#" class="btn btn-primary">Ver Detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="card-img-top" alt="BMW M8">
+                        <div class="card-body">
+                            <h5 class="card-title">BMW M8 Competition</h5>
+                            <p class="card-text">El BMW M8 Competition combina lujo y alto rendimiento con un motor V8 biturbo de 4.4 litros que genera 625 caballos de fuerza y una aceleración impresionante.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-tag">$146,000</span>
+                                <a href="#" class="btn btn-primary">Ver Detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 5 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="card-img-top" alt="Audi R8">
+                        <div class="card-body">
+                            <h5 class="card-title">Audi R8 V10 Performance</h5>
+                            <p class="card-text">El Audi R8 V10 Performance es un superdeportivo con motor central y tracción integral. Su V10 de 5.2 litros produce 620 CV y un sonido espectacular.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-tag">$198,000</span>
+                                <a href="#" class="btn btn-primary">Ver Detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 6 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1617814076660-2d0d57c6abb4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="card-img-top" alt="McLaren 720S">
+                        <div class="card-body">
+                            <h5 class="card-title">McLaren 720S</h5>
+                            <p class="card-text">El McLaren 720S redefine los límites del rendimiento de los superdeportivos. Con su motor V8 biturbo de 4.0 litros, ofrece 720 CV y una aerodinámica revolucionaria.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-tag">$299,000</span>
+                                <a href="#" class="btn btn-primary">Ver Detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video -->
+    <section id="video" class="py-5">
+        <div class="container">
+            <h2 class="section-title">EXPERIENCIA DE CONDUCCIÓN</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/mN0zPOpADL4" title="Supercar Experience" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería de imágenes -->
+    <section id="galeria" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">GALERÍA DE IMÁGENES</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 gallery-item">
+                    <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Auto deportivo interior" class="img-fluid">
+                </div>
+                <div class="col-lg-4 col-md-6 gallery-item">
+                    <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Motor de auto deportivo" class="img-fluid">
+                </div>
+                <div class="col-lg-4 col-md-6 gallery-item">
+                    <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Auto deportivo en carretera" class="img-fluid">
+                </div>
+                <div class="col-lg-4 col-md-6 gallery-item">
+                    <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Ferrari rojo" class="img-fluid">
+                </div>
+                <div class="col-lg-4 col-md-6 gallery-item">
+                    <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="BMW M8" class="img-fluid">
+                </div>
+                <div class="col-lg-4 col-md-6 gallery-item">
+                    <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Lamborghini amarillo" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicación -->
+    <section id="ubicacion" class="py-5">
+        <div class="container">
+            <h2 class="section-title">NUESTRA UBICACIÓN</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="embed-responsive embed-responsive-16by9">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.9503398796587!2d-73.99834568459426!3d40.74003787932881!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a3c1dc7b3d%3A0x9cb4c17a66c6b4f5!2sPark%20Ave%2C%20New%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2ses!4v1645562499999!5m2!1sen!2ses" width="100%" height="400" style="border:0; border-radius: 10px;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="contact-info h-100">
+                        <h3 class="mb-4">Visítanos</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> <strong>Dirección:</strong> 1234 Park Avenue, Nueva York, NY 10022</p>
+                        <p><i class="fas fa-phone"></i> <strong>Teléfono:</strong> +1 (555) 123-4567</p>
+                        <p><i class="fas fa-envelope"></i> <strong>Email:</strong> info@luxurymotors.com</p>
+                        <p><i class="fas fa-clock"></i> <strong>Horario:</strong></p>
+                        <ul>
+                            <li>Lunes - Viernes: 9:00 AM - 7:00 PM</li>
+                            <li>Sábados: 10:00 AM - 5:00 PM</li>
+                            <li>Domingos: Cerrado</li>
+                        </ul>
+                        <p class="mt-4">Nuestro showroom está ubicado en el corazón de Manhattan, ofreciendo una experiencia de lujo para todos nuestros clientes. Contamos con instalaciones de primera categoría y personal especializado para atender todas sus necesidades.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">CONTÁCTANOS</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <form id="contactForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="firstName" class="form-label">Nombre</label>
+                                <input type="text" class="form-control" id="firstName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="lastName" class="form-label">Apellido</label>
+                                <input type="text" class="form-control" id="lastName" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Correo Electrónico</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Teléfono</label>
+                            <input type="tel" class="form-control" id="phone">
+                        </div>
+                        <div class="mb-3">
+                            <label for="interest" class="form-label">Vehículo de Interés</label>
+                            <select class="form-select" id="interest">
+                                <option selected>Seleccione un modelo</option>
+                                <option value="porsche">Porsche 911 Turbo S</option>
+                                <option value="gtr">Nissan GTR Nismo</option>
+                                <option value="lamborghini">Lamborghini Huracán EVO</option>
+                                <option value="bmw">BMW M8 Competition</option>
+                                <option value="audi">Audi R8 V10 Performance</option>
+                                <option value="mclaren">McLaren 720S</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Mensaje</label>
+                            <textarea class="form-control" id="message" rows="5" required></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary btn-lg">Enviar Mensaje</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h4 class="mb-4">LUXURY MOTORS</h4>
+                    <p>Tu destino para los autos deportivos más exclusivos del mundo. Calidad, lujo y rendimiento en un solo lugar.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h4 class="mb-4">ENLACES RÁPIDOS</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="#inicio" class="text-white text-decoration-none">Inicio</a></li>
+                        <li><a href="#vehiculos" class="text-white text-decoration-none">Vehículos</a></li>
+                        <li><a href="#galeria" class="text-white text-decoration-none">Galería</a></li>
+                        <li><a href="#video" class="text-white text-decoration-none">Video</a></li>
+                        <li><a href="#ubicacion" class="text-white text-decoration-none">Ubicación</a></li>
+                        <li><a href="#contacto" class="text-white text-decoration-none">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h4 class="mb-4">SUSCRÍBETE</h4>
+                    <p>Recibe las últimas novedades y ofertas exclusivas directamente en tu correo.</p>
+                    <form>
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Tu correo electrónico">
+                            <button class="btn btn-primary" type="button">Suscribirse</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2023 Luxury Motors. Todos los derechos reservados.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-white text-decoration-none me-3">Política de Privacidad</a>
+                    <a href="#" class="text-white text-decoration-none">Términos de Servicio</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón para volver al inicio -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <!-- Bootstrap JS y dependencias -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript personalizado -->
+    <script>
+        // Mostrar/ocultar botón de volver al inicio
+        window.addEventListener('scroll', function() {
+            const backToTopButton = document.getElementById('backToTop');
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('show');
+            } else {
+                backToTopButton.classList.remove('show');
+            }
+        });
+
+        // Manejo del formulario de contacto
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Gracias por tu mensaje! Nos pondremos en contacto contigo pronto.');
+            this.reset();
+        });
+
+        // Smooth scroll para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
